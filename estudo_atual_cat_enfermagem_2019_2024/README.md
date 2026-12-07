@@ -34,7 +34,7 @@ estudo_atual_cat_enfermagem_2019_2024/
 │   └── processados/                   # 37 tabelas analíticas em CSV
 └── auditoria/
     ├── log_analises.txt               # log completo da execução em R 4.3.3
-    ├── revisao_cientifica_e_editorial.md
+    ├── auditoria_dados.md             # checagens de totais, completude e regras
     ├── dicionario_de_dados.md
     ├── manifesto_sha256.csv           # hashes de todos os arquivos versionados
     └── verificar_manifesto.py         # gera/verifica o manifesto e os totais-chave

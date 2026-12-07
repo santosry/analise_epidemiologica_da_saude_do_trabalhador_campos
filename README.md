@@ -42,7 +42,7 @@ grupos ocupacionais.
     ├── dados/
     │   ├── brutos/                 # base consolidada de CAT (CSV gzip)
     │   └── processados/            # tabelas analíticas
-    └── auditoria/                  # log, revisão, dicionário e manifesto SHA-256
+    └── auditoria/                  # log, auditoria de dados, dicionário e manifesto SHA-256
 ```
 
 ## Escopo do versionamento
