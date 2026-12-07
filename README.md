@@ -1,129 +1,217 @@
-# Saúde do Trabalhador em Campos dos Goytacazes — Análise Multifonte 2015–2025
+# Saúde do Trabalhador em Campos dos Goytacazes/RJ — Estudos Epidemiológicos
 
-Ensaio teórico apoiado na triangulação de oito fontes independentes sobre acidentes
-e agravos relacionados ao trabalho em Campos dos Goytacazes/RJ (IBGE 330100),
-2015–2025, abrangendo **todas as profissões** do município.
+Repositório de scripts, dados e registros de auditoria de dois estudos sobre
+acidentes e agravos relacionados ao trabalho no município de Campos dos Goytacazes
+(IBGE 3301009), Rio de Janeiro.
 
-A premissa metodológica é que nenhuma fonte isolada oferece retrato completo dos
-agravos ocupacionais. Cada sistema de informação captura uma fração distinta do
-fenômeno, determinada por sua finalidade institucional, cobertura populacional e
-regras de notificação. A justaposição de fontes permite identificar padrões
-convergentes e divergências informativas.
+O acervo está organizado em dois diretórios independentes: um estudo anterior,
+multifonte e com recorte de todas as ocupações, e um estudo atual, baseado em
+microdados de CAT do INSS e voltado à comparação da enfermagem com os demais
+grupos ocupacionais.
+
+| Estudo | Diretório | Recorte | Fonte principal | Documentação |
+|---|---|---|---|---|
+| **Anterior — análise multifonte** | `estudo_anterior_multifonte_2015_2025/` | 2015–2025, todas as ocupações | SINAN, CAT/INSS, benefícios INSS, RAIS, CAGED, SmartLab, IPS e SIDRA/IBGE | [README do estudo](estudo_anterior_multifonte_2015_2025/README.md) |
+| **Atual — CAT e enfermagem** | `estudo_atual_cat_enfermagem_2019_2024/` | 2019–2024, enfermagem em perspectiva comparada | Microdados abertos de CAT do INSS | [README do estudo](estudo_atual_cat_enfermagem_2019_2024/README.md) |
+
+## Estrutura do repositório
+
+```text
+.
+├── README.md
+├── LICENSE
+├── .gitattributes
+├── .gitignore
+├── .github/workflows/ci.yml
+├── metadados/requirements.txt    # ponte de dependências para a CI histórica
+├── tests/                        # ponte de CI para os dois estudos
+├── estudo_anterior_multifonte_2015_2025/
+│   ├── README.md                  # documentação original do estudo anterior
+│   ├── banco de dados/            # bases brutas e glossários (CAT, CAGED, INSS, IBGE...)
+│   ├── dados/                     # dados brutos, manifesto, processados e séries SINAN
+│   ├── logs/                       # logs de execução, qualidade e auditoria
+│   ├── metadados/                  # dependências e metadados
+│   ├── referencias/                # insumos de classificação
+│   ├── saidas/                     # tabelas e figuras produzidas
+│   ├── scripts/                    # download, processamento e análise
+│   └── tests/                      # testes de integridade dos dados reais
+└── estudo_atual_cat_enfermagem_2019_2024/
+    ├── README.md
+    ├── ambiente/                   # dependências Python e pacotes R
+    ├── scripts/                    # consolidação e análise
+    ├── dados/
+    │   ├── brutos/                 # base consolidada de CAT (CSV gzip)
+    │   └── processados/            # tabelas analíticas
+    └── auditoria/                  # log, revisão, dicionário e manifesto SHA-256
+```
+
+## Escopo do versionamento
+
+O **estudo atual** versiona exclusivamente:
+
+- scripts de consolidação e análise;
+- dados brutos consolidados e tabelas processadas;
+- registros de auditoria, dicionário de dados e manifesto de integridade.
+
+Não são versionados manuscritos, arquivos `.docx`/`.pdf`, figuras, tabelas
+editoriais, templates, normas ou qualquer outro elemento de composição textual.
+Esses arquivos permanecem apenas no ambiente local de trabalho.
+
+O **estudo anterior** é mantido integralmente como acervo histórico, com a
+estrutura que possuía antes da reorganização, incluindo suas saídas e bases de
+apoio. Sua documentação original foi preservada em
+`estudo_anterior_multifonte_2015_2025/README.md`.
+
+## Como obter o repositório
+
+O estudo anterior usa **Git LFS** para os arquivos binários grandes (`.dbc`, `.7z`,
+ ZIPs e parte dos CSVs do INSS). O estudo atual usa Git convencional.
+
+```bash
+git lfs install
+git clone https://github.com/santosry/analise_epidemiologica_da_saude_do_trabalhador_campos.git
+cd analise_epidemiologica_da_saude_do_trabalhador_campos
+git lfs pull
+```
+
+## Estudo atual — CAT e enfermagem (2019–2024)
+
+Estudo descritivo-analítico de base administrativa com microdados abertos de CAT
+do INSS, filtrados pelo município do empregador (IBGE 3301009). Após harmonização
+de layouts e deduplicação, foram analisadas **3.892 CAT** de 2019 a 2024.
+
+### Resultados principais
+
+| Indicador | Valor |
+|---|---|
+| Registros brutos consolidados | 4.348 |
+| Registros após deduplicação | 3.892 |
+| Duplicatas removidas | 456 (10,5%) |
+| Média anual de CAT | 649 |
+| Enfermagem | 754 (19,4%) |
+| Mulheres na enfermagem | 86,3% |
+| Idade média na enfermagem | 37,7 anos |
+| Capítulo XXI da CID-10: enfermagem vs demais | 24,7% vs 1,8% |
+| Exposição biológica direta: enfermagem vs demais | 29,9% (221/740) vs 1,4% |
+| Lesões em dedos: enfermagem vs demais | 49,1% vs 19,3% |
+| Acidentes de trajeto: enfermagem vs demais | 14,9% vs 26,6% |
+| Razão de prevalência de trajeto (demais vs enfermagem) | 1,79 (IC95% 1,47–2,20) |
+| Óbitos na enfermagem | 0/504 |
+| CAT do setor saúde (CNAE Q) | 1.237 (31,8%) |
+
+### Reprodução rápida
+
+```bash
+# 1. Verificar a integridade dos arquivos e os totais-chave
+python3 estudo_atual_cat_enfermagem_2019_2024/auditoria/verificar_manifesto.py --check
+
+# 2. Reexecutar a análise em diretório temporário
+REPO=$(git rev-parse --show-toplevel)
+TMP=$(mktemp -d)
+cd "$TMP"
+gzip -cd "$REPO/estudo_atual_cat_enfermagem_2019_2024/dados/brutos/campos_cat.csv.gz" \
+  > campos_cat.csv
+Rscript "$REPO/estudo_atual_cat_enfermagem_2019_2024/scripts/analise_cat_campos.R"
+```
+
+A reconstrução da base consolidada a partir dos CSVs brutos do INSS, os requisitos
+de R/Python, o dicionário de dados e as definições das variáveis estão em:
+
+- [README do estudo atual](estudo_atual_cat_enfermagem_2019_2024/README.md)
+- [Dicionário de dados](estudo_atual_cat_enfermagem_2019_2024/auditoria/dicionario_de_dados.md)
+- [Log de auditoria](estudo_atual_cat_enfermagem_2019_2024/auditoria/log_analises.txt)
+
+### Fonte e tratamento
+
+- **Fonte:** microdados abertos de Comunicação de Acidente de Trabalho (CAT) do INSS.
+- **Recorte:** município do empregador, e não município de residência.
+- **Período:** janeiro de 2019 a dezembro de 2024.
+- **Harmonização:** layouts de 24, 25 ou 27 colunas; mapeamento por nome de
+  cabeçalho e extração de CBO, CID-10 e CNAE por expressão regular.
+- **Deduplicação:** snapshots mensais repetidos do INSS são comparados em todas as
+  colunas, exceto o arquivo de origem.
+- **Análises:** qui-quadrado, V de Cramér, Kruskal-Wallis, teste exato de Fisher,
+  razões de prevalência por Poisson, modelos quasi-Poisson, análise de
+  correspondência, ACM e agrupamento hierárquico.
+
+## Estudo anterior — análise multifonte (2015–2025)
+
+O estudo anterior triangula oito fontes independentes para descrever o perfil de
+acidentes e agravos relacionados ao trabalho em todas as profissões do município:
 
 | Fonte | Cobertura | Dimensão analisada |
 |---|---|---|
-| **SINAN** | Agravos de notificação compulsória — 2015 a 2025 | Doenças e agravos ocupacionais (acidente grave, expos. material biológico, LER/DORT, transtorno mental, intoxicações, etc.) |
+| **SINAN** | Agravos de notificação compulsória — 2015 a 2025 | Doenças e agravos ocupacionais |
 | **Benefícios INSS** | Auxílios-doença acidentários (B91) e previdenciários (B31) — 2015 a 2025 | Afastamentos e incapacidade laboral |
-| **CAT/INSS** | Acidentes de trabalho comunicados (celetistas) — 2015 a 2025 | Incidência notificada de acidentes típicos, trajeto e doenças ocupacionais |
-| **RAIS** | Vínculos formais de trabalho — 2018 a 2025 | Denominadores populacionais, perfil sociodemográfico e setorial |
-| **CAGED** | Admissões e desligamentos (2018–2019 via PDET/MTE; 2019–2025 via SmartLab/Novo CAGED) | Dinâmica do mercado formal de trabalho |
-| **SmartLab** | Indicadores sintéticos do Observatório de SST/MPT — 2000 a 2026 | Epidemiologia institucional, subnotificação, trabalho infantil, trabalho escravo |
+| **CAT/INSS** | Acidentes de trabalho comunicados — 2015 a 2025 | Incidência notificada de acidentes e doenças ocupacionais |
+| **RAIS** | Vínculos formais de trabalho — 2018 a 2025 | Denominadores populacionais e perfil sociodemográfico |
+| **CAGED** | Admissões e desligamentos — 2018 a 2025 | Dinâmica do mercado formal |
+| **SmartLab** | Indicadores do Observatório de SST/MPT — 2000 a 2026 | Epidemiologia institucional e subnotificação |
 | **IPS Brasil** | Evolução trianual — 2024 a 2026 | Indicadores sociais e territoriais |
-| **SIDRA/IBGE** | Projeções populacionais, PIB, CEMPRE | Contexto socioeconômico e demográfico |
+| **SIDRA/IBGE** | Projeções populacionais, PIB e CEMPRE | Contexto socioeconômico e demográfico |
 
-## Estrutura do repositório
-```
-dados/
-  brutos/sinan/       # 100 arquivos SINAN .dbc (2015-2025, 9 agravos, versionados via LFS)
-  brutos/sidra-campos/# tabelas SIDRA/IBGE (versionadas)
-  manifesto/          # inventário com SHA-256 de todos os arquivos-fonte
-  processados/        # bases processadas (CSV/Parquet) de todas as fontes + logs de decisão
-logs/                 # logs de execução, auditoria, qualidade e validação independente
-saidas/tabelas|figuras/
-scripts/pipeline/     # 01–16 (executar em ordem por dependência)
-```
-
-## SmartLab — Observatórios do MPT
-Dados extraídos para Campos dos Goytacazes (3301009) via API `datahub`:
-
-| Módulo | Indicadores | Conteúdo |
-|---|---|---|
-| **SST** (Saúde e Segurança) | 3.785 | CAT 2002–2023, benefícios B91-B94, SINAN, subnotificação, acidentalidade, atuação do MPT |
-| **Trabalho Infantil** | 3.659 | Ocupação infantil, Prova Brasil, aprendizagem, fiscalização, piores formas |
-| **Trabalho Escravo** | 233 | Operações de combate, CATs/SINAN adolescentes |
-| **Trabalho Decente** | 42 | Oportunidades, jornada, conciliação, estabilidade, igualdade, CAGED |
-
-Scripts: `scripts/smartlab_completo.py`, `scripts/download_smartlab_sst.py`, `scripts/explorar_smartlab.py`
-
-## Reprodução
-```bash
-pip install -r metadados/requirements.txt
-
-# Download de dados
-python scripts/download_inss_completo.py --dataset cat  # CAT/INSS (48 CSVs, 2015-2025)
-python scripts/download_sinan_2015_2017.py               # SINAN 2015-2017 (27 .dbc)
-python scripts/pipeline/16_sinan_download.py            # SINAN 2018-2025 (72 .dbc)
-
-# Processamento
-python scripts/pipeline/03_processamento_campos.py      # filtro municipal (330100), deduplicação e tipificação
-python scripts/pipeline/04_dicionario_cbo_classificacao.py  # classificação CBO 2002
-python scripts/processar_sinan.py                       # processamento SINAN — agravos ocupacionais
-python scripts/processar_beneficios_inss.py             # benefícios INSS acidentários e previdenciários
-python scripts/sih_campos_microdatasus.R                # internações hospitalares relacionadas ao trabalho
-
-# Denominadores e contexto
-python scripts/pipeline/11_denominadores_rais.py        # RAIS — vínculos formais, gênero e setor
-python scripts/download_caged_campos.py                 # CAGED — dinâmica de admissões/desligamentos
-python scripts/download_rais_campos.py                  # RAIS — perfil sociodemográfico da força de trabalho
-python scripts/RAIS_genero.py                           # estratificação por gênero RAIS/CAGED
-
-# Análises
-python scripts/pipeline/05_analises.py                  # estatísticas descritivas e séries temporais
-python scripts/pipeline/13_series_temporais.py          # modelos de tendência e sazonalidade
-python scripts/pipeline/14_redes_associacao.py          # redes de associação entre agravos e ocupações
-python scripts/pipeline/15_ips_campos.py                # Índice de Pressão Social (IPS) municipal
-python scripts/smartlab_completo.py                     # indicadores SmartLab — epidemiologia institucional
-
-# Validação e entregáveis
-python scripts/pipeline/06_validacao_independente.py    # exit 1 se totais divergirem
-python scripts/pipeline/07_entregaveis.py               # tabelas e figuras finais
-python scripts/pipeline/08_relatorios_docx.py           # relatórios metodológicos e de auditoria
-python scripts/pipeline/09_artigo_docx.py               # ensaio final (requer LibreOffice p/ conferir páginas)
-```
-
-Caminhos relativos à raiz. Dados versionados via Git LFS. Para restaurar dados localmente:
-`bash scripts/restaurar_dados_locais.sh`
-
-### Fontes e instrumentos de coleta
-- **SINAN**: FTP DATASUS — Agravos de Notificação Compulsória, 9 agravos, 2015–2025
-- **Benefícios INSS**: Portal de Dados Abertos (dados.gov.br) — Auxílios-doença acidentários (B91) e previdenciários (B31), 2015–2025
-- **CAT/INSS**: Portal de Dados Abertos (dados.gov.br) — Comunicações de Acidente de Trabalho, 2015–2025
-- **RAIS**: PDET/MTE — Relação Anual de Informações Sociais (vínculos formais)
-- **CAGED**: PDET/MTE (2018–2019) + SmartLab/Novo CAGED (2019–2025)
-- **SmartLab**: API datahub/MPT — SST, Trabalho Infantil, Trabalho Escravo, Trabalho Decente
-- **IPS Brasil**: ipsbrasil.org.br — evolução trianual 2024–2026
-- **SIDRA/IBGE**: Censo 2022, PIB municipal, CEMPRE
-
-## Resultados principais
+Totais de referência do estudo anterior:
 
 | Indicador | Total | Período |
 |---|---|---|
-| CATs registradas no município | **7.904** | 2015–2025 |
-| Benefícios acidentários (B91-B94) | **4.149** | 2015–2025 |
-| Arquivos SINAN (9 agravos) | **100 .dbc** | 2015–2025 |
-| Indicadores SmartLab | **7.719** | 2000–2026 |
+| CAT registradas no município | 7.904 | 2015–2025 |
+| Benefícios acidentários (B91–B94) | 4.149 | 2015–2025 |
+| Arquivos SINAN (9 agravos) | 100 `.dbc` | 2015–2025 |
+| Indicadores SmartLab | 7.719 | 2000–2026 |
 
-Tabelas completas em `saidas/tabelas/`.
+A reprodução completa, os scripts de download, o manifesto e os testes estão
+descritos no [README do estudo anterior](estudo_anterior_multifonte_2015_2025/README.md).
 
-## Testes e integração contínua
-Workflow `.github/workflows/ci.yml`: reprocessa estágios deriváveis e verifica determinismo dos CSVs versionados.
+## Proveniência das fontes
 
-## Distribuição dos dados brutos
-`python scripts/ferramentas/empacotar_dados_brutos.py` gera ZIPs por ano em `distribuicao/`
-(+ SHA-256 em `metadados/SHA256SUMS_distribuicao.txt`) para anexar a uma release do GitHub
-`python scripts/ferramentas/restaurar_dados_brutos.py` extrai os ZIPs e confere cada CSV
-contra o manifesto antes de liberar a reprodução.
+| Fonte | Origem |
+|---|---|
+| CAT/INSS | Portal de Dados Abertos do INSS |
+| Benefícios INSS | Portal de Dados Abertos (dados.gov.br) |
+| SINAN | FTP DATASUS — Agravos de Notificação Compulsória |
+| RAIS | PDET/MTE — Relação Anual de Informações Sociais |
+| CAGED | PDET/MTE e SmartLab/Novo CAGED |
+| SmartLab | API datahub/MPT |
+| IPS Brasil | ipsbrasil.org.br |
+| SIDRA/IBGE | Censo 2022, PIB municipal e CEMPRE |
 
-## Advertências interpretativas
-Cada fonte possui limitações intrínsecas que a triangulação atenua, mas não elimina:
-- **SINAN**: agravos notificados com subnotificação reconhecida; cobertura heterogênea
-  por unidade de saúde e período; nexo ocupacional depende da qualidade do preenchimento.
-- **Benefícios INSS**: apenas concessões (B31/B91); não captura indeferimentos nem
-  subnotificação previdenciária; base sem Classificação Brasileira de Ocupações.
-- **CAT**: exclusiva de celetistas; estatutários (RPPS) estruturalmente excluídos.
-- **RAIS**: vínculos formais celetistas + estatutários; exclui informais, autônomos, MEIs.
-- **CAGED**: cobertura 2018–2019 (CAGEDEST) + 2019–2025 (Novo CAGED via SmartLab).
-- Coberturas parciais em múltiplas fontes: 2015–2017 (semestral), 2018 (jul–dez),
-  2022 (carga irregular), 2024–2025 (parcial até outubro).
-- **Triangulação de fontes** é a estratégia metodológica central para mitigar
-  limitações individuais de cada sistema de informação.
+## Integridade e automação
+
+- O estudo anterior possui testes em `estudo_anterior_multifonte_2015_2025/tests/`
+  que usam exclusivamente os dados reais versionados e verificam totais,
+  classificações e consistência das tabelas.
+- O estudo atual possui manifesto SHA-256 e verificador de totais em
+  `estudo_atual_cat_enfermagem_2019_2024/auditoria/verificar_manifesto.py`.
+- A suíte `tests/` da raiz funciona como ponte: executa os testes do estudo
+  anterior e a verificação do estudo atual. O workflow histórico
+  `.github/workflows/ci.yml` continua executando `pytest tests` e, assim, cobre
+  os dois estudos sem depender de caminhos antigos.
+
+Para atualizar o manifesto do estudo atual após uma mudança intencional:
+
+```bash
+python3 estudo_atual_cat_enfermagem_2019_2024/auditoria/verificar_manifesto.py --write
+```
+
+## Limitações gerais
+
+- **CAT é registro administrativo:** cobre vínculos formais celetistas e depende da
+  emissão pelo empregador; trabalhadores informais, autônomos, desempregados e
+  servidores estatutários são sub-representados ou excluídos.
+- **Subnotificação seletiva:** agravos crônicos, exposições de baixa visibilidade e
+  eventos sem afastamento tendem a ser menos notificados.
+- **Fontes com coberturas distintas:** nenhuma fonte isolada descreve todo o
+  fenômeno; a triangulação do estudo anterior existe para explicitar convergências
+  e lacunas, não para eliminá-las.
+- **Dados secundários:** os estudos não têm acesso a raça/cor, custo, dias de
+  afastamento ou história ocupacional completa em todas as fontes.
+- **p-valores descritivos:** quando a base é um conjunto de registros
+  administrativos do período, e não uma amostra probabilística, os testes são
+  interpretados como medidas descritivas de associação.
+
+## Licença
+
+O código é distribuído sob a licença MIT (`LICENSE`). Os dados permanecem sujeitos
+às condições das fontes originais. O estudo atual não inclui nomes, CPF ou
+endereços; o campo de CNPJ do layout de origem não é usado nas análises nem
+exposto nas tabelas.

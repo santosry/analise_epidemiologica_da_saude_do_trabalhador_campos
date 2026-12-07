@@ -1,0 +1,19 @@
+# Pacotes R usados pelo script analise_cat_campos.R
+# Ambiente registrado no log: R version 4.3.3 (2024-02-29)
+dplyr
+tidyr
+stringr
+lubridate
+ggplot2
+scales
+forcats
+purrr
+FactoMineR
+factoextra
+patchwork
+zoo
+broom
+
+# Dependências de sistema para as figuras (opcional):
+# - cairo (dispositivo cairo_pdf)
+# - poppler-utils (pdftoppm), usado para converter PDF em PNG

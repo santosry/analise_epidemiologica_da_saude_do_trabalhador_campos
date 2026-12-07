@@ -1,0 +1,618 @@
+=====================================================================
+ANÁLISES - CAT CAMPOS DOS GOYTACAZES 2019-2024
+Data de execução: 2026-12-07 12:28:52 
+R: R version 4.3.3 (2024-02-29) 
+=====================================================================
+
+Registros brutos: 4348 
+Registros após deduplicação: 3892  (removidos 456 duplicados)
+
+Período: 2019 - 2024 
+Registros com data válida: 3892 
+Registros com idade válida: 3885 
+Registros com CBO: 3706 
+Registros com CID: 3835 
+Registros com CNAE: 3883 
+Registros com óbito informado: 2763 
+
+== Tabela 1. Volume anual de CAT ==
+   ano   n prop enfermagem
+1 2019 621 16.0        135
+2 2020 508 13.1        115
+3 2021 697 17.9        170
+4 2022 394 10.1         76
+5 2023 871 22.4        132
+6 2024 801 20.6        126
+[1] TRUE
+
+== Modelo quasi-Poisson - série mensal (tendência e COVID) ==
+                Estimate  Std. Error    t value     Pr(>|t|)
+(Intercept)  3.859922318 0.130018465 29.6874933 5.014013e-41
+t            0.007751159 0.003569258  2.1716444 3.332304e-02
+pos_covid   -0.189310778 0.195873675 -0.9664942 3.371724e-01
+IRR tendência mensal: 1.0078 | IRR pós-COVID: 0.8275 
+Dispersão (quasi-Poisson): 13.78 
+IC95% tendência: 1.0008 1.0149 | IC95% pós-COVID: 0.5639 1.2165 
+
+
+#####################################################################
+# 4. PERFIL GERAL DA POPULAÇÃO DE CAT
+#####################################################################
+
+== Sexo ==
+       sexo    n prop
+1 Masculino 2076 53.3
+2  Feminino 1800 46.2
+3  Ignorado   16  0.4
+
+== Faixa etária ==
+  faixa_etaria    n prop
+1        25-34 1215 31.3
+2        35-44 1155 29.7
+3        45-54  661 17.0
+4        14-24  505 13.0
+5        55-64  314  8.1
+6          65+   35  0.9
+
+Idade: média 37 | mediana 35.9 | DP 11.2 
+
+== Tipo de acidente ==
+       tipo_acidente    n prop
+1             Típico 2664 68.4
+2            Trajeto 1052 27.0
+3 Doença do trabalho  176  4.5
+
+== Capítulo CID-10 ==
+                         cid_cap    n prop
+1            XIX. Lesões/traumas 2819 72.4
+2          XIII. Osteomusculares  291  7.5
+3            XX. Causas externas  286  7.3
+4  XXI. Fatores de risco/contato  266  6.8
+5                       Ignorado   59  1.5
+6         XVIII. Sintomas/sinais   41  1.1
+7                      VII. Olho   28  0.7
+8                     V. Mentais   23  0.6
+9                   VI. Nervosas   19  0.5
+10                I. Infecciosas   16  0.4
+11                II. Neoplasias   13  0.3
+12                     XII. Pele    7  0.2
+13                XI. Digestivas    6  0.2
+14            XVII. Malformações    6  0.2
+15             IX. Circulatórias    5  0.1
+
+== Natureza da lesão ==
+      natureza_grupo   n prop
+1     Lesão imediata 788 20.2
+2    Corte/laceração 673 17.3
+3            Fratura 659 16.9
+4             Outras 450 11.6
+5         Escoriação 292  7.5
+6           Contusão 288  7.4
+7  Distensão/entorse 280  7.2
+8            Luxação 245  6.3
+9         Queimadura 110  2.8
+10  Lesões múltiplas 107  2.7
+
+== Parte do corpo ==
+      parte_grupo   n prop
+1           Dedos 961 24.7
+2 Membro inferior 857 22.0
+3       Múltiplas 521 13.4
+4       Mão/punho 458 11.8
+5          Outras 442 11.4
+6     Cabeça/face 327  8.4
+7 Membro superior 202  5.2
+8          Tronco 124  3.2
+
+== Agente causador ==
+            agente_grupo    n prop
+1                 Outros 1685 43.3
+2  Veículo (exceto moto)  530 13.6
+3            Piso/escada  458 11.8
+4      Ferramenta/objeto  362  9.3
+5       Agente biológico  282  7.2
+6            Motocicleta  276  7.1
+7      Esforço/ergonomia  156  4.0
+8  Máquinas/equipamentos  117  3.0
+9         Agente químico   25  0.6
+10                Físico    1  0.0
+
+== Seção CNAE ==
+                    cnae_secao    n prop
+1   Q Saúde e serviços sociais 1237 31.8
+2                   G Comércio  920 23.6
+3                  C Indústria  372  9.6
+4     I Alimentação/hospedagem  286  7.3
+5                 K Financeiro  195  5.0
+6   N Administrativas/serviços  165  4.2
+7            E Água/saneamento  163  4.2
+8                 H Transporte  155  4.0
+9                 F Construção  119  3.1
+10                J Informação   67  1.7
+11         S Outras atividades   67  1.7
+12                  P Educação   51  1.3
+13 M Profissionais/científicas   44  1.1
+14     O Administração pública   10  0.3
+15                    Ignorado    9  0.2
+
+== Grande grupo CBO ==
+                    grande_grupo    n prop
+1          5 Serviços/vendedores 1052 27.0
+2         3 Técnicos nível médio  819 21.0
+3        7-8 Produção industrial  808 20.8
+4     4 Serviços administrativos  515 13.2
+5 2 Profissionais nível superior  273  7.0
+6                  Não informado  187  4.8
+7                   1 Dirigentes  105  2.7
+8                   9 Manutenção   83  2.1
+9                6 Agropecuários   50  1.3
+
+== 15 CID-10 mais frequentes ==
+    cid   n prop
+1  S610 371 9.67
+2  Z209 194 5.06
+3  S934 135 3.52
+4  S611 131 3.42
+5  S800 103 2.69
+6  S626  63 1.64
+7  S933  54 1.41
+8  S822  53 1.38
+9  S900  53 1.38
+10 S600  50 1.30
+11 M658  47 1.23
+12 M255  43 1.12
+13 S400  42 1.10
+14 S622  42 1.10
+15 M545  40 1.04
+
+== 20 famílias ocupacionais mais frequentes ==
+   cbo_familia                       cbo_rotulo   n prop
+1         3222      Técnicos/aux. de enfermagem 626 16.9
+2         5211 Vendedores do comércio varejista 292  7.9
+3         5142  Limpeza/manutenção de edifícios 137  3.7
+4         4110       Auxiliares administrativos 130  3.5
+5         2235                      Enfermeiros 128  3.5
+6         5143       Faxineiros/aux. de limpeza 119  3.2
+7         5134       Garçons, copeiros e barmen  98  2.6
+8         4211              Operadores de caixa  94  2.5
+9         5132                      Cozinheiros  90  2.4
+10        4141       Almoxarifes e armazenistas  78  2.1
+11        7832           Ajudantes de motorista  75  2.0
+12        7825           Motoristas de caminhão  74  2.0
+13        7170               Serventes de obras  73  2.0
+14        4221                   Recepcionistas  71  1.9
+15        5191               Motoboys/ciclistas  71  1.9
+16        8485          Açougueiros e magarefes  71  1.9
+17        1417       Gerentes de banco/produção  64  1.7
+18        7152                        Pedreiros  56  1.5
+19        7842           Alimentadores de linha  49  1.3
+20        5111       Trabalhadores de hotelaria  47  1.3
+
+== 12 divisões CNAE mais frequentes ==
+   cnae   n prop
+1  8610 972 25.0
+2  4711 372  9.6
+3  5620 180  4.6
+4  6422 154  4.0
+5  3821 100  2.6
+6  5611  81  2.1
+7  4930  78  2.0
+8  8630  73  1.9
+9  8640  70  1.8
+10 8690  69  1.8
+11 2342  61  1.6
+12 1071  47  1.2
+
+#####################################################################
+# 5. COMPARAÇÃO ENTRE GRUPOS OCUPACIONAIS
+#####################################################################
+N na comparação: 3242 
+
+      Enfermagem  Outros da saúde Demais ocupações 
+             754              146             2342 
+
+== Idade por grupo ocupacional ==
+# A tibble: 3 × 7
+  grupo_ocup           n media mediana    dp   p25   p75
+  <fct>            <int> <dbl>   <dbl> <dbl> <dbl> <dbl>
+1 Enfermagem         754  37.7    37.4   9.7  30.2  43.6
+2 Outros da saúde    146  34.7    32.5  11.3  25.3  40.4
+3 Demais ocupações  2342  37.5    36.5  11.4  28    45.5
+
+Kruskal-Wallis idade ~ grupo:
+
+	Kruskal-Wallis rank sum test
+
+data:  idade by grupo_ocup
+Kruskal-Wallis chi-squared = 13.264, df = 2, p-value = 0.001317
+
+
+== Testes de independência (grupo ocupacional x variáveis) ==
+        variavel  qui2 gl         p V_cramer
+1           sexo 807.2  4 2.16e-173    0.353
+2   faixa_etaria  62.9 10  1.02e-09    0.099
+3  tipo_acidente  89.3  4  1.86e-18    0.117
+4        cid_cap 508.1 36  1.06e-84    0.280
+5    parte_grupo 297.6 14  3.72e-55    0.214
+6   agente_grupo 719.5 18 4.13e-141    0.333
+7 natureza_grupo 335.1 18  2.82e-60    0.227
+
+== Indicadores de gravidade por grupo ==
+# A tibble: 3 × 6
+  grupo_ocup           n trajeto obito obitos_n afast
+  <fct>            <int>   <dbl> <dbl>    <int> <dbl>
+1 Enfermagem         754    14.9  0           0  11.1
+2 Outros da saúde    146    21.9  1.01        0  11.6
+3 Demais ocupações  2342    26.6  0.68        0  28.9
+
+Óbitos por grupo:
+                  
+                      0    1
+  Enfermagem        504    0
+  Outros da saúde    98    1
+  Demais ocupações 1614   11
+Teste exato de Fisher (óbito ~ grupo):
+
+	Fisher's Exact Test for Count Data with simulated p-value (based on
+	1e+05 replicates)
+
+data:  tb_ob
+p-value = 0.06706
+alternative hypothesis: two.sided
+
+
+Proporção de acidentes de trajeto por grupo:
+                  
+                   Doença do trabalho    Típico   Trajeto
+  Enfermagem                 0.663130 84.482759 14.854111
+  Outros da saúde            0.000000 78.082192 21.917808
+  Demais ocupações           5.081127 68.360376 26.558497
+
+	Pearson's Chi-squared test
+
+data:  table(d_comp$grupo_ocup, d_comp$tipo_acidente)
+X-squared = 89.295, df = 4, p-value < 2.2e-16
+
+
+Razão de prevalência de acidente de trajeto (Poisson):
+# A tibble: 3 × 7
+  term                  estimate std.error statistic  p.value conf.low conf.high
+  <chr>                    <dbl>     <dbl>     <dbl>    <dbl>    <dbl>     <dbl>
+1 (Intercept)              0.149    0.0945    -20.2  1.45e-90    0.123     0.178
+2 grupo_ocupOutros da …    1.48     0.200       1.94 5.23e- 2    0.981     2.16 
+3 grupo_ocupDemais ocu…    1.79     0.103       5.66 1.51e- 8    1.47      2.20 
+[1] TRUE
+[1] TRUE
+[1] TRUE
+[1] TRUE
+
+== Top 10 famílias ocupacionais ==
+   cbo_familia                       cbo_rotulo   n
+1         3222      Técnicos/aux. de enfermagem 626
+2         5211 Vendedores do comércio varejista 292
+3         5142  Limpeza/manutenção de edifícios 137
+4         4110       Auxiliares administrativos 130
+5         2235                      Enfermeiros 128
+6         5143       Faxineiros/aux. de limpeza 119
+7         5134       Garçons, copeiros e barmen  98
+8         4211              Operadores de caixa  94
+9         5132                      Cozinheiros  90
+10        4141       Almoxarifes e armazenistas  78
+# A tibble: 10 × 9
+   fam                     n idade_media   fem trajeto trauma osteo  biol obitos
+   <fct>               <int>       <dbl> <dbl>   <dbl>  <dbl> <dbl> <dbl>  <int>
+ 1 Almoxarifes e arma…    78        33    10.3    32.1   79.5   9     0        0
+ 2 Cozinheiros            90        44.4  86.7    24.4   86.7   4.4   1.1      0
+ 3 Operadores de caixa    94        33.1  79.8    57.4   83    11.7   1.1      1
+ 4 Garçons, copeiros …    98        38.1  74.5    26.5   78.6   5.1   0        0
+ 5 Faxineiros/aux. de…   119        38.5  47.1    21     77.3   5.9   5        0
+ 6 Enfermeiros           128        38.3  84.4    15.6   57     5.5  22.7      0
+ 7 Auxiliares adminis…   130        33.6  66.2    58.5   80.8   5.4   0.8      0
+ 8 Limpeza/manutenção…   137        34.3  35.8    17.5   81.8   2.2   2.9      0
+ 9 Vendedores do comé…   292        32.7  39      45.9   84.2   4.8   0.7      2
+10 Técnicos/aux. de e…   626        37.6  86.7    14.7   57.8   3.4  25.1      0
+[1] TRUE
+
+== Enfermagem: n = 754 ==
+CIDs mais frequentes:
+    cid   n
+1  S610 175
+2  Z209 158
+3  S800  22
+4  S611  17
+5  S934  16
+6  <NA>  15
+7  S400  13
+8  Z208  13
+9  Y288  11
+10 S600   8
+
+Parte do corpo:
+                           parte_corpo   n
+1                                 Dedo 350
+2                               Joelho  34
+3                 Mao (Exceto Punho ou  29
+4                 Olho (Inclusive Nerv  27
+5                 Pe (Exceto Artelhos)  26
+6 Olho (Inclusive Nervo Otico e Visao)  24
+7          Mao (Exceto Punho ou Dedos)  20
+8                          Cabeca, Nic  18
+
+Agentes:
+                                         agente  n
+1                                     {ñ class} 84
+2                          Agente Infeccioso ou 77
+3                          Produto Biologico (S 69
+4                          Ferramenta Manual se 58
+5       Ferramenta Manual sem Forca Motriz, Nic 49
+6  Produto Biologico (Soro, Toxina, Antitoxina, 40
+7 Agente Infeccioso ou Parasitario - Inclui Bac 32
+8                          Mobiliario e Acessor 18
+
+Natureza:
+                                    natureza   n
+1                        Lesao Imediata, Nic 154
+2                       Corte, Laceracao, Fe 126
+3                             Lesao Imediata 104
+4 Corte, Laceracao, Ferida Contusa, Punctura  78
+5                       Contusao, Esmagament  44
+6                          Distensao, Torcao  44
+7                        Escoriacao, Abrasao  38
+8                                    Fratura  34
+
+Sexo:
+
+ Feminino  Ignorado Masculino 
+      651         3       100 
+
+Idade: média 37.7 mediana 37.4 
+
+CAT por ano:
+
+2019 2020 2021 2022 2023 2024 
+ 135  115  170   76  132  126 
+
+== Subocupações da enfermagem ==
+# A tibble: 5 × 7
+  sub                        n idade   fem trauma  biol trajeto
+  <chr>                  <int> <dbl> <dbl>  <dbl> <dbl>   <dbl>
+1 Auxiliar de enfermagem    51  40.2  96.1   84.3   2      19.6
+2 Enfermeiro               123  38.4  84.6   56.9  23.6    14.6
+3 Enfermeiro do trabalho     2  32.7  50     50     0      50  
+4 Outros (enfermagem)        7  35.4  85.7   57.1  14.3    14.3
+5 Técnico de enfermagem    571  37.4  86     55.5  27.1    14.4
+
+== Exposição a material biológico ==
+                         
+                          FALSE TRUE
+  Enfermagem                519  221
+  Outros da saúde           122   23
+  Administrativo/comércio   458    0
+  Demais ocupações         2280   32
+  Não informado             176    8
+                         
+                          FALSE  TRUE
+  Enfermagem               70.1  29.9
+  Outros da saúde          84.1  15.9
+  Administrativo/comércio 100.0   0.0
+  Demais ocupações         98.6   1.4
+  Não informado            95.7   4.3
+
+	Pearson's Chi-squared test
+
+data:  table(dados$grupo_ocup, dados$bio)
+X-squared = 721.56, df = 4, p-value < 2.2e-16
+
+
+#####################################################################
+# 8. ACM - perfil das ocupações mais frequentes
+#####################################################################
+N na ACM: 1756 
+      eigenvalue percentage of variance cumulative percentage of variance
+dim 1        0.4                    7.8                               7.8
+dim 2        0.3                    5.0                              12.8
+dim 3        0.2                    4.4                              17.1
+dim 4        0.2                    4.2                              21.3
+dim 5        0.2                    3.9                              25.1
+[1] TRUE
+
+Categorias com maior contribuição no eixo 1:
+                                     eixo1
+XXI. Fatores de risco/contato    15.321163
+Agente biológico                 14.201952
+Técnicos/aux. de enfermagem      11.995030
+Dedos                            11.670964
+Masculino                         5.888243
+Vendedores do comércio varejista  4.870068
+Membro inferior                   4.126167
+14-24                             3.208938
+Ferramenta/objeto                 3.205557
+Feminino                          2.926552
+
+Categorias com maior contribuição no eixo 2:
+                                     eixo2
+Masculino                        16.823656
+Cozinheiros                       9.978238
+Feminino                          8.361630
+Piso/escada                       8.164832
+14-24                             6.631263
+Almoxarifes e armazenistas        5.434065
+55-64                             5.002048
+45-54                             4.414840
+Vendedores do comércio varejista  4.386577
+Limpeza/manutenção de edifícios   3.895041
+
+#####################################################################
+# 9. AGRUPAMENTO DE OCUPAÇÕES POR PERFIL DE LESÃO
+#####################################################################
+Famílias com >= 20 CAT: 32 
+Capítulos mantidos na CA: XIII. Osteomusculares XIX. Lesões/traumas XXI. Fatores de risco/contato XVIII. Sintomas/sinais XX. Causas externas 
+      eigenvalue percentage of variance cumulative percentage of variance
+dim 1        0.3                   54.5                              54.5
+dim 2        0.2                   33.6                              88.1
+dim 3        0.1                    9.7                              97.8
+dim 4        0.0                    2.2                             100.0
+[1] TRUE
+
+Dendrograma (ordem):
+ [1] "Gerentes de banco/produção"       "Caixas de banco"                 
+ [3] "Técnicos em patologia clínica"    "Fisioterapeutas"                 
+ [5] "Enfermeiros"                      "Técnicos/aux. de enfermagem"     
+ [7] "Trabalhadores de hotelaria"       "Auxiliares de cozinha"           
+ [9] "Ajudantes de motorista"           "Vigilantes"                      
+[11] "Soldadores"                       "Telefonistas"                    
+[13] "Pintores"                         "Operadores de caixa"             
+[15] "Operadores de máquinas de obra"   "Oleiros (cerâmica)"              
+[17] "Almoxarifes e armazenistas"       "Motoristas de veículo leve"      
+[19] "Açougueiros e magarefes"          "Serventes de obras"              
+[21] "Cozinheiros"                      "Vendedores do comércio varejista"
+[23] "Garçons, copeiros e barmen"       "Pedreiros"                       
+[25] "Limpeza/manutenção de edifícios"  "Alimentadores de linha"          
+[27] "Faxineiros/aux. de limpeza"       "Motoboys/ciclistas"              
+[29] "Padeiros"                         "Motoristas de caminhão"          
+[31] "Auxiliares administrativos"       "Recepcionistas"                  
+null device 
+          1 
+[1] TRUE
+
+Composição dos clusters:
+                             rotulo cluster familia tot
+1        Gerentes de banco/produção       1    1417  64
+2                   Caixas de banco       1    4132  46
+3       Técnicos/aux. de enfermagem       2    3222 614
+4                       Enfermeiros       2    2235 125
+5     Técnicos em patologia clínica       2    3242  43
+6                   Fisioterapeutas       2    2236  26
+7  Vendedores do comércio varejista       3    5211 287
+8   Limpeza/manutenção de edifícios       3    5142 136
+9        Auxiliares administrativos       3    4110 127
+10       Faxineiros/aux. de limpeza       3    5143 118
+11       Garçons, copeiros e barmen       3    5134  96
+12              Operadores de caixa       3    4211  93
+13                      Cozinheiros       3    5132  89
+14       Almoxarifes e armazenistas       3    4141  77
+15           Ajudantes de motorista       3    7832  75
+16           Motoristas de caminhão       3    7825  73
+17                   Recepcionistas       3    4221  71
+18          Açougueiros e magarefes       3    8485  71
+19               Serventes de obras       3    7170  70
+20               Motoboys/ciclistas       3    5191  68
+21                        Pedreiros       3    7152  55
+22           Alimentadores de linha       3    7842  49
+23       Trabalhadores de hotelaria       3    5111  47
+24            Auxiliares de cozinha       3    5135  43
+25               Oleiros (cerâmica)       3    8281  40
+26                       Soldadores       3    7243  30
+27   Operadores de máquinas de obra       3    7151  21
+28                         Pintores       3    7233  21
+29       Motoristas de veículo leve       3    7823  21
+30                         Padeiros       3    8483  21
+31                     Telefonistas       3    4223  20
+32                       Vigilantes       3    5173  20
+
+Perfil médio dos clusters (% dos capítulos da CID-10):
+  cluster XIII. Osteomusculares XIX. Lesões/traumas
+1     100                  81.9                 2.3
+2     200                   3.3                57.7
+3     300                   6.7                83.4
+  XXI. Fatores de risco/contato XVIII. Sintomas/sinais XX. Causas externas
+1                          15.7                    0.0                 0.0
+2                          25.1                    0.6                13.3
+3                           1.4                    1.9                 6.5
+
+#####################################################################
+# 10. MODELOS
+#####################################################################
+Modelo quasi-Poisson com tendência linear e interação grupo x ano (teste F):
+Analysis of Deviance Table
+
+Model 1: n ~ grupo_ocup + ano_num
+Model 2: n ~ grupo_ocup * ano_num
+  Resid. Df Resid. Dev Df Deviance      F Pr(>F)
+1        19     282.08                          
+2        16     255.34  3   26.733 0.6114 0.6173
+
+Taxa de variação anual por grupo (modelo com interação):
+                                  ano_num 
+                                    0.980 
+        grupo_ocupOutros da saúde:ano_num 
+                                    1.052 
+grupo_ocupAdministrativo/comércio:ano_num 
+                                    1.143 
+       grupo_ocupDemais ocupações:ano_num 
+                                    1.127 
+
+IRR por grupo e por ano (modelo aditivo com ano categórico):
+                                      IRR   2.5 %  97.5 %
+(Intercept)                       126.345 100.998 156.537
+grupo_ocupOutros da saúde           0.194   0.130   0.280
+grupo_ocupAdministrativo/comércio   0.615   0.478   0.789
+grupo_ocupDemais ocupações          3.106   2.607   3.720
+factor(ano)2020                     0.816   0.632   1.052
+factor(ano)2021                     0.971   0.762   1.238
+factor(ano)2022                     0.565   0.424   0.748
+factor(ano)2023                     1.325   1.059   1.663
+factor(ano)2024                     1.290   1.029   1.620
+Dispersão: 4.77 
+
+Letalidade proporcional (óbitos por 100 CAT):
+# A tibble: 3 × 6
+  grupo_ocup           n obitos letal        li    ls
+  <fct>            <int>  <int> <dbl>     <dbl> <dbl>
+1 Enfermagem         504      0 0     -4.30e-17 0.756
+2 Outros da saúde     99      1 1.01   1.79e- 1 5.50 
+3 Demais ocupações  1625     11 0.677  3.78e- 1 1.21 
+
+#####################################################################
+# 11. SETOR ECONÔMICO (CNAE)
+#####################################################################
+# A tibble: 19 × 9
+   cnae_secao                    n idade   fem trajeto osteo trauma obitos  prop
+   <chr>                     <int> <dbl> <dbl>   <dbl> <dbl>  <dbl>  <int> <dbl>
+ 1 Q Saúde e serviços socia…  1237  37.2  77.9    21.7   4.1   64.2      1  31.8
+ 2 G Comércio                  920  34.3  33.2    37.3   5.9   85.1      6  23.6
+ 3 C Indústria                 372  37.5   8.6    18.5   4.8   79.8      3   9.6
+ 4 I Alimentação/hospedagem    286  37.9  54.2    19.2   8     76.6      1   7.3
+ 5 K Financeiro                195  40.6  67.2    13.8  51.8   21        0   5  
+ 6 N Administrativas/serviç…   165  40.4  35.8    34.5   3     78.2      2   4.2
+ 7 E Água/saneamento           163  35     5.5    22.7   1.2   86.5      0   4.2
+ 8 H Transporte                155  39.5   9.7    29     7.7   76.1      0   4  
+ 9 F Construção                119  37.1   3.4    26.9   6.7   78.2      0   3.1
+10 J Informação                 67  32.4  31.3    53.7   7.5   77.6      0   1.7
+11 S Outras atividades          67  42.3  61.2    31.3   3     58.2      0   1.7
+12 P Educação                   51  40.9  74.5    43.1   9.8   76.5      0   1.3
+13 M Profissionais/científi…    44  33.5  20.5    45.5   6.8   79.5      0   1.1
+14 O Administração pública      10  46.4  80      30    10     50        0   0.3
+15 Ignorado                      9  43.2  44.4    33.3   0    100        0   0.2
+16 L Imobiliário                 9  39.9  22.2    33.3   0     88.9      0   0.2
+17 R Artes/esporte               9  35.9  33.3    66.7   0     88.9      0   0.2
+18 D Energia                     7  46     0      42.9   0     71.4      0   0.2
+19 Outras                        7  37.8   0      28.6  14.3   57.1      0   0.2
+
+CAT no setor saúde (CNAE Q): 1237 de 3892 
+                         
+                          FALSE TRUE
+  Enfermagem                 19  735
+  Outros da saúde            28  118
+  Administrativo/comércio   352  112
+  Demais ocupações         2105  237
+  Não informado             151   35
+                         
+                          FALSE TRUE
+  Enfermagem                2.5 97.5
+  Outros da saúde          19.2 80.8
+  Administrativo/comércio  75.9 24.1
+  Demais ocupações         89.9 10.1
+  Não informado            81.2 18.8
+
+#####################################################################
+# 12. SÍNTESE
+#####################################################################
+Total de CAT analisadas: 3892 
+Enfermagem: 754 ( 19.4 %)
+Técnicos/aux. de enfermagem (3222): 626 
+Enfermeiros (2235): 128 
+CAT do setor saúde (CNAE 86-88): 1237 
+Óbitos informados: 13 
+Acidentes de trajeto: 1052 
+Exposição biológica: 284 

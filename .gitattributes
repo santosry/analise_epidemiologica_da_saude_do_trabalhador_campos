@@ -6,6 +6,7 @@
 *.pdf -text
 *.png -text
 *.rds -text
+*.gz -text
 # Código e texto com normalização padrão
 *.py text
 *.R text
@@ -13,10 +14,11 @@
 *.txt text
 *.json text
 *.cff text
-dados/brutos/sinan/*.dbc filter=lfs diff=lfs merge=lfs -text
-"banco de dados/caged/*.7z" filter=lfs diff=lfs merge=lfs -text
-"banco de dados/caged/*.zip" filter=lfs diff=lfs merge=lfs -text
-"banco de dados/cat-inss/*.csv" filter=lfs diff=lfs merge=lfs -text
-"banco de dados/beneficios-concedidos-inss/*.csv" filter=lfs diff=lfs merge=lfs -text
 
-banco[[:space:]]de[[:space:]]dados/sim/*.csv filter=lfs diff=lfs merge=lfs -text
+# Git LFS — estudo anterior (caminhos atualizados após a reorganização)
+"estudo_anterior_multifonte_2015_2025/dados/brutos/sinan/*.dbc" filter=lfs diff=lfs merge=lfs -text
+"estudo_anterior_multifonte_2015_2025/banco de dados/caged/*.7z" filter=lfs diff=lfs merge=lfs -text
+"estudo_anterior_multifonte_2015_2025/banco de dados/caged/*.zip" filter=lfs diff=lfs merge=lfs -text
+"estudo_anterior_multifonte_2015_2025/banco de dados/cat-inss/*.csv" filter=lfs diff=lfs merge=lfs -text
+"estudo_anterior_multifonte_2015_2025/banco de dados/beneficios-concedidos-inss/*.csv" filter=lfs diff=lfs merge=lfs -text
+"estudo_anterior_multifonte_2015_2025/banco de dados/sim/*.csv" filter=lfs diff=lfs merge=lfs -text

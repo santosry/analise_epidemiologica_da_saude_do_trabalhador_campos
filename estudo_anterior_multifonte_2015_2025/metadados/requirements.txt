@@ -1,0 +1,16 @@
+pandas>=2.0.0
+numpy>=1.24.0
+matplotlib>=3.8.0
+openpyxl>=3.1.0
+pypdf>=6.0.0
+pyarrow>=14.0.0
+python-docx>=1.0.0
+pytest>=8.0.0
+scipy>=1.10.0
+statsmodels>=0.14.0
+pymannkendall>=1.4.0
+playwright>=1.60.0
+requests>=2.31.0
+dbfread>=2.0.7
+duckdb>=1.0.0
+basedosdados>=2.0.0

@@ -9,3 +9,9 @@ Thumbs.db
 distribuicao/
 .pytest_cache/
 *.part
+
+# Estudo atual — saídas de execução não versionadas
+estudo_atual_cat_enfermagem_2019_2024/out/
+estudo_atual_cat_enfermagem_2019_2024/fig/
+estudo_atual_cat_enfermagem_2019_2024/saidas/
+estudo_atual_cat_enfermagem_2019_2024/**/*.rds

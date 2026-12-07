@@ -1,0 +1,4 @@
+# Dependência Python para reconstruir a base consolidada de CAT.
+# Versão usada no ambiente original não foi registrada; o script usa apenas
+# recursos estáveis do pandas.
+pandas>=2.0
