@@ -7,13 +7,18 @@
 *.png -text
 *.rds -text
 *.gz -text
-# Código e texto com normalização padrão
-*.py text
-*.R text
-*.md text
-*.txt text
-*.json text
-*.cff text
+# Código e texto com normalização LF (necessário para os hashes do manifesto)
+*.py text eol=lf
+*.R text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.cff text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
 
 # Git LFS — estudo anterior (caminhos atualizados após a reorganização)
 "estudo_anterior_multifonte_2015_2025/dados/brutos/sinan/*.dbc" filter=lfs diff=lfs merge=lfs -text
