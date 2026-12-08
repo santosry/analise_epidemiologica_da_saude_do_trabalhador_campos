@@ -1,8 +1,8 @@
 # Relatório de revisão científica e editorial
 
-**Versão:** 3.3 (7 dez. 2026)
+**Versão:** 3.5 (7 dez. 2026)
 
-**Histórico:** v1.0 — revisão editorial inicial; v2.0 — análises de robustez; v3.0 — denominador CNES, transparência, repositório e atualização de autoria; v3.1 — regra editorial de parágrafos (máximo de 6 linhas, sem dois pontos) e ajustes de tabelas; v3.2 — restauração dos dois pontos nos rótulos dos resumos, mantida a regra no corpo; v3.3 — remoção de travessões e pontos e vírgulas do corpo e inclusão do Manus na declaração de IA.
+**Histórico:** v1.0 — revisão editorial inicial; v2.0 — análises de robustez; v3.0 — denominador CNES, transparência, repositório e atualização de autoria; v3.1 — regra editorial de parágrafos (máximo de 6 linhas, sem dois pontos) e ajustes de tabelas; v3.2 — restauração dos dois pontos nos rótulos dos resumos, mantida a regra no corpo; v3.3 — remoção de travessões e pontos e vírgulas do corpo e inclusão do Manus na declaração de IA; v3.4 — ajuste da finalidade atribuída ao DeepSeek; v3.5 — inclusão do ORCID da autora correspondente.
 
 **Manuscrito:** `artigo_recien_campos_goytacazes.docx` (versão de 7 dez. 2026)
 
@@ -110,8 +110,8 @@ O manuscrito passou por três rodadas:
 
 ## 6. Integridade, declarações e transparência
 
-- **Autoria:** quatro autores; Larissa de Souza do Nascimento é a autora correspondente (larissasn24@hotmail.com; ORCID não informado). Jamily Braz da Silva consta com e-mail e ORCID.
-- **Declaração de IA (5.1):** uso do DeepSeek-V4-Flash para organização de ideias, identificação de inconsistências e elaboração dos scripts, e do Manus para organização de ideias e ajustes finos; responsabilidade integral dos autores, no plural.
+- **Autoria:** quatro autores; Larissa de Souza do Nascimento é a autora correspondente (larissasn24@hotmail.com, ORCID 0009-0004-6399-365X). Jamily Braz da Silva consta com e-mail e ORCID.
+- **Declaração de IA (5.1):** uso do DeepSeek-V4-Flash para identificação de inconsistências e elaboração dos scripts, e do Manus para organização de ideias e ajustes finos; responsabilidade integral dos autores, no plural.
 - **Conflito de interesses (5.2):** declaração de ausência, no plural.
 - **CRediT (5.3):** consta apenas Romulo da Silva Viana; as contribuições dos demais autores precisam ser incluídas.
 - **Financiamento (5.4):** projeto de Iniciação Científica do IFFluminense/PROPPIE.
@@ -131,7 +131,7 @@ O manuscrito passou por três rodadas:
 8. **Referências:** DOIs dos quatro artigos verificados; demais referências conferidas.
 9. **Resumos:** 141/144/144 palavras, dentro do limite.
 10. **Forma de citação:** incluída na primeira página, conforme o template da Recien (Nascimento LS; Santos RP; Silva JB; Viana RS).
-11. **Autoria e correspondência:** Larissa de Souza do Nascimento (larissasn24@hotmail.com), Ryan de Paulo Santos, Jamily Braz da Silva e Romulo da Silva Viana.
+11. **Autoria e correspondência:** Larissa de Souza do Nascimento (larissasn24@hotmail.com, ORCID 0009-0004-6399-365X), Ryan de Paulo Santos, Jamily Braz da Silva (ORCID 0009-0007-1270-0548) e Romulo da Silva Viana (ORCID 0000-0001-7830-7246).
 12. **Regra editorial:** todos os parágrafos do corpo foram reestruturados para até 6 linhas e não há travessões, dois pontos ou pontos e vírgulas no corpo. Os rótulos dos resumos, as legendas e as notas mantêm dois pontos, e os descritores mantêm ponto e vírgula, conforme o template.
 13. **Declaração de IA:** DeepSeek-V4-Flash e Manus incluídos, com finalidades discriminadas.
 
@@ -139,7 +139,6 @@ O manuscrito passou por três rodadas:
 
 1. **CRediT:** incluir as contribuições de Larissa, Ryan e Jamily; a seção atual lista apenas Romulo.
 2. **Forma de citação:** confirmar as iniciais (Nascimento LS; Silva JB) e a ordem dos autores.
-3. **ORCID da Larissa:** informar, se houver; o campo está em branco.
-4. **Paginação final:** conferir as 20 páginas no Microsoft Word, pois o LibreOffice pode variar a quebra de páginas.
-5. **Política editorial sobre IA:** confirmar se a revista aceita a declaração como seção 5.1 ou se a prefere na carta de submissão.
-6. **PDF de submissão:** gerar a versão final após a inclusão do CRediT.
+3. **Paginação final:** conferir as 20 páginas no Microsoft Word, pois o LibreOffice pode variar a quebra de páginas.
+4. **Política editorial sobre IA:** confirmar se a revista aceita a declaração como seção 5.1 ou se a prefere na carta de submissão.
+5. **PDF de submissão:** gerar a versão final após a inclusão do CRediT.
