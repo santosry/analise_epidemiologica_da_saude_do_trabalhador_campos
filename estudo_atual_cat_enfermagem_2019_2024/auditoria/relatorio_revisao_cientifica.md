@@ -1,8 +1,8 @@
 # Relatório de revisão científica e editorial
 
-**Versão:** 3.0 (7 dez. 2026)
+**Versão:** 3.1 (7 dez. 2026)
 
-**Histórico:** v1.0 — revisão editorial inicial; v2.0 — análises de robustez; v3.0 — denominador CNES, transparência, repositório e atualização de autoria.
+**Histórico:** v1.0 — revisão editorial inicial; v2.0 — análises de robustez; v3.0 — denominador CNES, transparência, repositório e atualização de autoria; v3.1 — regra editorial de parágrafos (máximo de 6 linhas, sem dois pontos) e ajustes de tabelas.
 
 **Manuscrito:** `artigo_recien_campos_goytacazes.docx` (versão de 7 dez. 2026)
 
@@ -14,13 +14,13 @@
 
 **Data de envio:** 18/12/2026.
 
-**Paginação:** 19 páginas (LibreOffice), dentro do limite de 15–20 páginas da Revista Recien.
+**Paginação:** 20 páginas (LibreOffice), dentro do limite de 15–20 páginas da Revista Recien.
 
 **Referências:** 26, em Vancouver, numeradas na ordem de citação.
 
 **Ilustrações:** 5 tabelas nativas e 4 figuras JPEG 300 dpi.
 
-**Resumos:** 141 palavras (português), 144 (inglês) e 144 (espanhol), dentro do limite de 140–150.
+**Resumos:** 145 palavras (português), 148 (inglês) e 148 (espanhol), dentro do limite de 140–150.
 
 **Descritores:** 4 termos DeCS em cada idioma.
 
@@ -56,6 +56,7 @@ O manuscrito passou por três rodadas:
 - Removidas metáforas e construções ensaísticas (“retrato”, “nicho”, “cena do perfurocortante”, “à luz de”, “materialização de processos de trabalho”).
 - Reduzidas redundâncias, frases genéricas, adjetivos e repetições; variadas as aberturas de parágrafos.
 - Corrigidos problemas de coesão introduzidos por compressões: repetição de “majoritariamente”, “—;”, “os perfis são descrição” → “constituem descrição”, “faltam raça/cor” → “faltam dados sobre raça/cor”.
+- Parágrafos reestruturados para no máximo 6 linhas, com remoção de dois pontos do corpo, das legendas e das notas; os dois pontos permanecem apenas no título, nas referências, nos rótulos de capa (e-mail, ORCID, data, categoria e forma de citação) e nas URLs.
 - Mantidos os resultados, a metodologia e a contribuição original, com linguagem científica direta.
 - Todo o texto corrido, títulos, resumos e referências estão em Times New Roman 12; tabelas em Times New Roman 9, com larguras de coluna ajustadas.
 
@@ -131,12 +132,13 @@ O manuscrito passou por três rodadas:
 9. **Resumos:** 141/144/144 palavras, dentro do limite.
 10. **Forma de citação:** incluída na primeira página, conforme o template da Recien (Nascimento LS; Santos RP; Silva JB; Viana RS).
 11. **Autoria e correspondência:** Larissa de Souza do Nascimento (larissasn24@hotmail.com), Ryan de Paulo Santos, Jamily Braz da Silva e Romulo da Silva Viana.
+12. **Regra editorial:** todos os parágrafos do corpo foram reestruturados para até 6 linhas; não há dois pontos no corpo, nas legendas ou nas notas, exceto nas exceções documentadas.
 
 ## 8. Pendências que exigem validação humana
 
 1. **CRediT:** incluir as contribuições de Larissa, Ryan e Jamily; a seção atual lista apenas Romulo.
 2. **Forma de citação:** confirmar as iniciais (Nascimento LS; Silva JB) e a ordem dos autores.
 3. **ORCID da Larissa:** informar, se houver; o campo está em branco.
-4. **Paginação final:** conferir as 19 páginas no Microsoft Word, pois o LibreOffice pode variar a quebra de páginas.
+4. **Paginação final:** conferir as 20 páginas no Microsoft Word, pois o LibreOffice pode variar a quebra de páginas.
 5. **Política editorial sobre IA:** confirmar se a revista aceita a declaração como seção 5.1 ou se a prefere na carta de submissão.
 6. **PDF de submissão:** gerar a versão final após a inclusão do CRediT.
