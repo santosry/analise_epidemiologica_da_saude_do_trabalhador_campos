@@ -27,15 +27,26 @@ estudo_atual_cat_enfermagem_2019_2024/
 │   └── requirements.txt               # dependência Python
 ├── scripts/
 │   ├── filtrar_campos.py              # consolida os brutos do INSS e filtra Campos
-│   └── analise_cat_campos.R           # limpeza, deduplicação, análises e tabelas
+│   ├── analise_cat_campos.R           # limpeza, deduplicação, análises e tabelas
+│   ├── analises_robustez.R            # exposição, ausentes, RP robusta, ACM, tendência
+│   ├── estabilidade_ward.R            # bootstrap do agrupamento de Ward
+│   ├── extrair_denominador_cnes.py    # denominador de profissionais (CNES)
+│   └── calcular_taxas_cnes.py         # taxas por 1.000 vínculos
 ├── dados/
 │   ├── brutos/
-│   │   └── campos_cat.csv.gz          # base consolidada do recorte (4.348 linhas)
-│   └── processados/                   # 37 tabelas analíticas em CSV
+│   │   ├── campos_cat.csv.gz          # base consolidada do recorte (4.348 linhas)
+│   │   └── cnes/                      # ZIPs do CNES (não versionados; baixar do DATASUS)
+│   └── processados/                   # tabelas analíticas, robustez e taxas
 └── auditoria/
-    ├── log_analises.txt               # log completo da execução em R 4.3.3
+    ├── log_analises.txt               # log da análise principal
+    ├── log_robustez.txt               # log das análises de robustez
     ├── auditoria_dados.md             # checagens de totais, completude e regras
     ├── dicionario_de_dados.md
+    ├── denominador_cnes.md            # método do denominador e taxas
+    ├── robustez.md                    # síntese das análises de robustez
+    ├── proveniencia.md                # origem, transformações e hashes
+    ├── conformidade_lgpd.md           # base legal e minimização
+    ├── sha256_cnes.txt                # hashes dos ZIPs do CNES
     ├── manifesto_sha256.csv           # hashes de todos os arquivos versionados
     └── verificar_manifesto.py         # gera/verifica o manifesto e os totais-chave
 ```
@@ -89,11 +100,11 @@ está em `auditoria/log_analises.txt`.
 
 ### Requisitos
 
-- **R 4.3.3** (versão registrada no log de auditoria).
+- **R 4.3.3** (análise principal original) e **R 4.6.1** (reanálise de robustez e denominador).
 - Pacotes R: `dplyr`, `tidyr`, `stringr`, `lubridate`, `ggplot2`, `scales`,
   `forcats`, `purrr`, `FactoMineR`, `factoextra`, `patchwork`, `zoo` e `broom`.
   A lista está em `ambiente/pacotes_R.txt`.
-- **Python 3** com `pandas` para reconstruir a base consolidada.
+- **Python 3** com `pandas`, `numpy` e `scipy` para a base consolidada, o denominador CNES e as taxas.
 - `pdftoppm` (poppler-utils) apenas para gerar as figuras em PNG; as tabelas CSV
   são produzidas independentemente.
 
@@ -167,7 +178,9 @@ python3 auditoria/verificar_manifesto.py --write
 | Exposição biológica direta: enfermagem vs demais | 29,9% (221/740) vs 1,4% |
 | Lesões em dedos: enfermagem vs demais | 49,1% vs 19,3% |
 | Acidentes de trajeto: enfermagem vs demais | 14,9% vs 26,6% |
-| Razão de prevalência de trajeto (demais vs enfermagem) | 1,79 (IC95% 1,47–2,20) |
+| Razão de prevalência de trajeto (demais vs enfermagem) | 1,79 (IC95% 1,49–2,15); 1,87 (1,53–2,28) após ajuste |
+| Taxa de CAT por 1.000 vínculos (enfermagem, 2023) | 32,9 (IC95% 27,6–39,1) |
+| Taxa de CAT por 1.000 vínculos (outros da saúde, 2023) | 8,5 (IC95% 5,8–12,0) |
 | Óbitos na enfermagem | 0/504 |
 | CAT do setor saúde (CNAE Q) | 1.237 (31,8%) |
 
@@ -182,9 +195,10 @@ python3 auditoria/verificar_manifesto.py --write
 - **Vínculos celetistas.** Servidores estatutários são estruturalmente excluídos.
 - **Variáveis ausentes.** Os microdados de CAT não trazem raça/cor, custo nem dias
   de afastamento.
-- **Exposição biológica.** O indicador direto usa agente/natureza compatíveis com
-  material biológico. A nota de sensibilidade do estudo trata os 14 registros sem
-  informação como não expostos: 221/754 = 29,3%.
+- **Exposição biológica.** O indicador direto usa CID Z20–Z29 ou agente
+  infeccioso/material biológico; os 14 registros sem informação, tratados como não
+  expostos, resultam em 221/754 = 29,3%. Quatro definições alternativas estão em
+  `auditoria/robustez.md`.
 - **p-valores descritivos.** Como o material é um conjunto de registros
   administrativos do período, e não uma amostra probabilística, os testes são
   apresentados como medidas descritivas de associação.
@@ -195,6 +209,53 @@ Os dados derivam de microdados públicos e agregados do INSS. O repositório nã
 inclui nomes, CPF ou endereços. O campo de CNPJ existe no layout de origem, não é
 usado nas análises e não é exposto nas tabelas. A base consolidada mantém apenas
 as variáveis necessárias à análise ocupacional e epidemiológica.
+
+
+## Denominador de profissionais de saúde (CNES/DATASUS)
+
+Como a CAT cobre o emprego formal, o denominador das taxas não é a população
+residente, e sim o estoque de vínculos formais no município do estabelecimento.
+Foram usados os arquivos anuais do CNES (competência de dezembro de 2019–2024),
+com filtro para os estabelecimentos de Campos dos Goytacazes (IBGE 330100) e para
+os vínculos com `IND_VINCULACAO` iniciado por `01` (empregado).
+
+- **Scripts:** `scripts/extrair_denominador_cnes.py` e `scripts/calcular_taxas_cnes.py`.
+- **Dados agregados:** `dados/processados/denominador_cnes.csv` e
+  `dados/processados/taxas_cnes_2019_2024.csv`.
+- **Método e limitações:** `auditoria/denominador_cnes.md`.
+- **Hashes dos ZIPs:** `auditoria/sha256_cnes.txt`.
+
+Em 2023, a taxa foi de 32,9 CAT por 1.000 vínculos na enfermagem (IC95%
+27,6–39,1) e de 8,5 nos outros profissionais de saúde (IC95% 5,8–12,0), com razão
+de taxas de 3,88 (IC95% 2,64–5,71). As taxas são de **notificação por vínculo**,
+não de incidência.
+
+## Análises de robustez
+
+As seis frentes de sensibilidade estão documentadas em `auditoria/robustez.md` e
+reproduzidas por `scripts/analises_robustez.R` e `scripts/estabilidade_ward.R`:
+
+1. definição de exposição biológica (quatro critérios; κ = 0,40);
+2. dados ausentes e limites extremos para óbito;
+3. razões de prevalência com variância robusta e ajuste;
+4. estabilidade da ACM (permutação e bootstrap) e do agrupamento de Ward;
+5. mortalidade proporcional registrada versus letalidade da exposição;
+6. tendência temporal com erro-padrão HAC e sensibilidade à cobertura.
+
+Saídas: `dados/processados/robustez_*.csv`; log em `auditoria/log_robustez.txt`.
+
+## Proveniência, transparência e conformidade
+
+- `auditoria/proveniencia.md`: fontes, URLs, datas de acesso, tamanhos, hashes
+  SHA-256, transformações e comandos de reprodução.
+- `auditoria/conformidade_lgpd.md`: base legal (LGPD e Resolução CNS 510/2016),
+  minimização, dados do CNES, riscos residuais e licenciamento.
+- `dados/processados/cat_campos_analitico_minimizado.csv.gz`: versão sem datas
+  exatas (ano, mês e idade), para reuso com menor exposição de quase-identificadores.
+- `auditoria/manifesto_sha256.csv`: integridade de todos os arquivos versionados.
+
+Os microdados brutos do CNES (com nomes e CNS) **não são versionados**; apenas
+contagens agregadas são publicadas.
 
 ## Licença
 

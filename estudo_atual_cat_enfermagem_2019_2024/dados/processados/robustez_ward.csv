@@ -1,0 +1,8 @@
+"metrica","valor"
+"ARI_mediana",0.356151865082662
+"ARI_p5",0.198354393182486
+"perc_ARI_gt_0.8",31.2
+"Jaccard_bancarios",1
+"Jaccard_saude",0.177865612648221
+"Jaccard_servicos",0.833333333333333
+"separacao_bancarios_saude",100

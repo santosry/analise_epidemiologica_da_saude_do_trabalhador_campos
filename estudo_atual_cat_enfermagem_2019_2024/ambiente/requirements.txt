@@ -1,4 +1,4 @@
-# Dependência Python para reconstruir a base consolidada de CAT.
-# Versão usada no ambiente original não foi registrada; o script usa apenas
-# recursos estáveis do pandas.
+# Dependências Python do estudo atual
 pandas>=2.0
+numpy>=1.24
+scipy>=1.10

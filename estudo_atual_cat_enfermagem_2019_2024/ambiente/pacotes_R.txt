@@ -1,5 +1,6 @@
-# Pacotes R usados pelo script analise_cat_campos.R
-# Ambiente registrado no log: R version 4.3.3 (2024-02-29)
+# Pacotes R usados nos scripts analise_cat_campos.R e analises_robustez.R
+# Ambiente original (análise principal): R 4.3.3
+# Reanálise de robustez e denominador: R 4.6.1
 dplyr
 tidyr
 stringr
@@ -13,6 +14,10 @@ factoextra
 patchwork
 zoo
 broom
+sandwich
+lmtest
+boot
+MASS
 
 # Dependências de sistema para as figuras (opcional):
 # - cairo (dispositivo cairo_pdf)
