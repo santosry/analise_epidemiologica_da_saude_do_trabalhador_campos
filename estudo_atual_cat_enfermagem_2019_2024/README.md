@@ -36,7 +36,8 @@ estudo_atual_cat_enfermagem_2019_2024/
 │   ├── brutos/
 │   │   ├── campos_cat.csv.gz          # base consolidada do recorte (4.348 linhas)
 │   │   └── cnes/                      # ZIPs do CNES (não versionados; baixar do DATASUS)
-│   └── processados/                   # tabelas analíticas, robustez e taxas
+│   └── processados/                   # tabelas analíticas, robustez, taxas
+│       └── tabelas_manuscrito/        # CSV das Tabelas 1–5 do manuscrito
 └── auditoria/
     ├── log_analises.txt               # log da análise principal
     ├── log_robustez.txt               # log das análises de robustez
@@ -252,6 +253,7 @@ Saídas: `dados/processados/robustez_*.csv`; log em `auditoria/log_robustez.txt`
   minimização, dados do CNES, riscos residuais e licenciamento.
 - `dados/processados/cat_campos_analitico_minimizado.csv.gz`: versão sem datas
   exatas (ano, mês e idade), para reuso com menor exposição de quase-identificadores.
+- `dados/processados/tabelas_manuscrito/`: versão CSV das Tabelas 1–5 do manuscrito.
 - `auditoria/manifesto_sha256.csv`: integridade de todos os arquivos versionados.
 
 Os microdados brutos do CNES (com nomes e CNS) **não são versionados**; apenas
