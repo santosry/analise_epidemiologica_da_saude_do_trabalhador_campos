@@ -1,8 +1,8 @@
 # Relatório de revisão científica e editorial
 
-**Versão:** 3.2 (7 dez. 2026)
+**Versão:** 3.3 (7 dez. 2026)
 
-**Histórico:** v1.0 — revisão editorial inicial; v2.0 — análises de robustez; v3.0 — denominador CNES, transparência, repositório e atualização de autoria; v3.1 — regra editorial de parágrafos (máximo de 6 linhas, sem dois pontos) e ajustes de tabelas; v3.2 — restauração dos dois pontos nos rótulos dos resumos, mantida a regra no corpo.
+**Histórico:** v1.0 — revisão editorial inicial; v2.0 — análises de robustez; v3.0 — denominador CNES, transparência, repositório e atualização de autoria; v3.1 — regra editorial de parágrafos (máximo de 6 linhas, sem dois pontos) e ajustes de tabelas; v3.2 — restauração dos dois pontos nos rótulos dos resumos, mantida a regra no corpo; v3.3 — remoção de travessões e pontos e vírgulas do corpo e inclusão do Manus na declaração de IA.
 
 **Manuscrito:** `artigo_recien_campos_goytacazes.docx` (versão de 7 dez. 2026)
 
@@ -56,7 +56,7 @@ O manuscrito passou por três rodadas:
 - Removidas metáforas e construções ensaísticas (“retrato”, “nicho”, “cena do perfurocortante”, “à luz de”, “materialização de processos de trabalho”).
 - Reduzidas redundâncias, frases genéricas, adjetivos e repetições; variadas as aberturas de parágrafos.
 - Corrigidos problemas de coesão introduzidos por compressões: repetição de “majoritariamente”, “—;”, “os perfis são descrição” → “constituem descrição”, “faltam raça/cor” → “faltam dados sobre raça/cor”.
-- Parágrafos reestruturados para no máximo 6 linhas, com remoção de dois pontos do corpo, das legendas e das notas; os dois pontos permanecem no título, nas referências, nos rótulos dos resumos e de capa (e-mail, ORCID, data, categoria e forma de citação) e nas URLs.
+- Parágrafos reestruturados para no máximo 6 linhas e sem travessões, dois pontos ou pontos e vírgulas no corpo. Permanecem dois pontos em rótulos dos resumos, legendas e notas (Fonte, Nota), capa, título, referências e URLs; descritores e forma de citação usam ponto e vírgula como separadores padronizados.
 - Mantidos os resultados, a metodologia e a contribuição original, com linguagem científica direta.
 - Todo o texto corrido, títulos, resumos e referências estão em Times New Roman 12; tabelas em Times New Roman 9, com larguras de coluna ajustadas.
 
@@ -111,7 +111,7 @@ O manuscrito passou por três rodadas:
 ## 6. Integridade, declarações e transparência
 
 - **Autoria:** quatro autores; Larissa de Souza do Nascimento é a autora correspondente (larissasn24@hotmail.com; ORCID não informado). Jamily Braz da Silva consta com e-mail e ORCID.
-- **Declaração de IA (5.1):** uso do DeepSeek-V4-Flash para organização de ideias, identificação de inconsistências e elaboração dos scripts; responsabilidade integral dos autores, no plural.
+- **Declaração de IA (5.1):** uso do DeepSeek-V4-Flash para organização de ideias, identificação de inconsistências e elaboração dos scripts, e do Manus para organização de ideias e ajustes finos; responsabilidade integral dos autores, no plural.
 - **Conflito de interesses (5.2):** declaração de ausência, no plural.
 - **CRediT (5.3):** consta apenas Romulo da Silva Viana; as contribuições dos demais autores precisam ser incluídas.
 - **Financiamento (5.4):** projeto de Iniciação Científica do IFFluminense/PROPPIE.
@@ -132,7 +132,8 @@ O manuscrito passou por três rodadas:
 9. **Resumos:** 141/144/144 palavras, dentro do limite.
 10. **Forma de citação:** incluída na primeira página, conforme o template da Recien (Nascimento LS; Santos RP; Silva JB; Viana RS).
 11. **Autoria e correspondência:** Larissa de Souza do Nascimento (larissasn24@hotmail.com), Ryan de Paulo Santos, Jamily Braz da Silva e Romulo da Silva Viana.
-12. **Regra editorial:** todos os parágrafos do corpo foram reestruturados para até 6 linhas; não há dois pontos no corpo, nas legendas ou nas notas. Os rótulos dos resumos mantêm dois pontos, conforme o template.
+12. **Regra editorial:** todos os parágrafos do corpo foram reestruturados para até 6 linhas e não há travessões, dois pontos ou pontos e vírgulas no corpo. Os rótulos dos resumos, as legendas e as notas mantêm dois pontos, e os descritores mantêm ponto e vírgula, conforme o template.
+13. **Declaração de IA:** DeepSeek-V4-Flash e Manus incluídos, com finalidades discriminadas.
 
 ## 8. Pendências que exigem validação humana
 
