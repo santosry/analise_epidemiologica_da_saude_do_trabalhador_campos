@@ -45,7 +45,7 @@ estudo_atual_cat_enfermagem_2019_2024/
     ├── dicionario_de_dados.md
     ├── denominador_cnes.md            # método do denominador e taxas
     ├── robustez.md                    # síntese das análises de robustez
-    ├── relatorio_revisao_cientifica.md # relatório versionado das rodadas de revisão
+    ├── relatorio_auditoria.md # relatório de auditoria das alterações do manuscrito
     ├── proveniencia.md                # origem, transformações e hashes
     ├── conformidade_lgpd.md           # base legal e minimização
     ├── sha256_cnes.txt                # hashes dos ZIPs do CNES
@@ -248,7 +248,7 @@ Saídas: `dados/processados/robustez_*.csv`; log em `auditoria/log_robustez.txt`
 
 ## Proveniência, transparência e conformidade
 
-- `auditoria/relatorio_revisao_cientifica.md`: histórico versionado das três rodadas de revisão.
+- `auditoria/relatorio_auditoria.md`: registro das alterações do manuscrito e das decisões de revisão.
 - `auditoria/proveniencia.md`: fontes, URLs, datas de acesso, tamanhos, hashes
   SHA-256, transformações e comandos de reprodução.
 - `auditoria/conformidade_lgpd.md`: base legal (LGPD e Resolução CNS 510/2016),
